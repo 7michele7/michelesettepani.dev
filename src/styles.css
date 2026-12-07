@@ -7,6 +7,8 @@
   --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --edge: clamp(20px, 5vw, 64px);
+  /* One column for both sites: content width, padding lives outside it. */
+  --measure: 1200px;
 }
 
 html[data-theme="dark"] {
@@ -72,6 +74,9 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+  width: 100%;
+  max-width: calc(var(--measure) + var(--edge) * 2);
+  margin: 0 auto;
   padding: clamp(20px, 2.8vw, 32px) var(--edge);
 }
 
@@ -134,7 +139,7 @@ main {
 
 .hero {
   width: 100%;
-  max-width: 1120px;
+  max-width: calc(var(--measure) + var(--edge) * 2);
   margin: 0 auto;
   padding: clamp(46px, 8.5vw, 104px) var(--edge) clamp(38px, 6vw, 72px);
 }
@@ -179,7 +184,7 @@ main {
 /* recent photographs --------------------------------------------------- */
 .recent {
   width: 100%;
-  max-width: 1120px;
+  max-width: calc(var(--measure) + var(--edge) * 2);
   margin: 0 auto;
   padding: clamp(28px, 4vw, 44px) var(--edge) clamp(64px, 10vw, 130px);
   border-top: 1px solid var(--line);
